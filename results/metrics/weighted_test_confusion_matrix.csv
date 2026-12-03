@@ -1,0 +1,9 @@
+,adenosis,ductal_carcinoma,fibroadenoma,lobular_carcinoma,mucinous_carcinoma,papillary_carcinoma,phyllodes_tumor,tubular_adenoma
+adenosis,61,0,38,0,84,1,0,7
+ductal_carcinoma,13,663,84,40,230,82,8,18
+fibroadenoma,40,18,102,0,15,76,43,37
+lobular_carcinoma,28,161,31,14,85,3,2,0
+mucinous_carcinoma,0,5,182,5,40,13,0,0
+papillary_carcinoma,2,59,61,0,14,48,0,5
+phyllodes_tumor,28,24,32,5,6,103,33,4
+tubular_adenoma,27,19,75,0,18,66,1,45
