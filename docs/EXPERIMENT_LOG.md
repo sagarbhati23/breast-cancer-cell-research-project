@@ -457,6 +457,30 @@ This is a negative experimental result and provides evidence that class weightin
 - [Weighted validation confusion matrix](../results/metrics/weighted_validation_confusion_matrix.csv)
 - [Detailed model comparison](MODEL_COMPARISON.md)
 
+## Experiment 07: Final Comparative Test Evaluation
+
+**Status:** Completed
+
+Both models were evaluated on 2,904 patient-disjoint test images.
+
+| Metric | Baseline | Weighted |
+|---|---:|---:|
+| Accuracy | 40.84% | 34.64% |
+| Macro-precision | 0.240 | 0.295 |
+| Macro-recall | 0.244 | 0.249 |
+| Macro-F1 | 0.227 | 0.245 |
+| Weighted-average F1 | 0.374 | 0.360 |
+
+The weighted model improved test F1-score for five of eight subtypes.
+
+The baseline remains selected based on validation performance. Test results were not used to revise model selection.
+
+### Supporting Evidence
+
+- [Weighted test evaluation script](../src/evaluation/evaluate_weighted_test.py)
+- [Weighted test classification report](../results/metrics/weighted_test_results.csv)
+- [Weighted test confusion matrix](../results/metrics/weighted_test_confusion_matrix.csv)
+
 ## 9. Experimental Limitations
 
 - Only one of the five official dataset folds was used for model training and evaluation.
@@ -467,7 +491,7 @@ This is a negative experimental result and provides evidence that class weightin
 - CPU thread configurations differed between the two training experiments.
 - The causes of individual subtype-level errors have not been conclusively established.
 - Baseline test results were examined before final model selection.
-- Weighted model test evaluation has not yet been performed.
+- Weighted model test evaluation has been completed.
 - No clinical validation has been conducted.
 
 The results should be interpreted as preliminary findings rather than general conclusions about the effectiveness of class weighting.
@@ -476,8 +500,8 @@ The results should be interpreted as preliminary findings rather than general co
 
 | Activity | Status |
 |---|---|
-| Final model selection | Pending |
-| Final comparative test evaluation | Pending |
+| Final model selection | Completed |
+| Final comparative test evaluation | Completed |
 | Model integration into an application | Pending |
 | End-to-end application testing | Pending |
 | Final research documentation | Pending |

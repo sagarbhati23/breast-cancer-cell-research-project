@@ -237,7 +237,7 @@ Class-weighted cross-entropy alone was insufficient to resolve the identified su
 
 This finding does not establish that class weighting is ineffective in general. Additional experiments would be required to investigate alternative configurations and training strategies.
 
-## 10. Preliminary Model Selection
+## 10. Final Model Selection
 
 ### Proposed Selection Criteria
 
@@ -265,19 +265,42 @@ Secondary criteria:
 
 The baseline is the recommended candidate among the two existing models. This recommendation does not imply that its absolute performance is adequate for clinical use.
 
-**Selection status:** Recommended based on validation results; formal final selection remains pending.
+**Selection status:** Completed. Baseline ResNet-18 selected based on validation performance.
 
 ## 11. Test Evaluation Status
 
 | Metric | Baseline | Weighted |
 |---|---:|---:|
 | Test images | 2,904 | 2,904 |
-| Test accuracy | 40.84% | Not evaluated |
-| Test macro-F1 | 0.227 | Not evaluated |
+| Test accuracy | 40.84% | 34.64% |
+| Test macro-F1 | 0.227 | 0.245 |
 
 Baseline test results were examined during an earlier development phase. Consequently, the test set cannot be described as completely untouched throughout the research process.
 
 Any subsequent comparative test evaluation should be conducted after fixing the model selection decision and should not be used to revise that decision.
+
+### Final Test Findings
+
+| Subtype | Baseline F1 | Weighted F1 |
+|---|---:|---:|
+| Adenosis | 0.225 | 0.313 |
+| Ductal carcinoma | 0.708 | 0.635 |
+| Fibroadenoma | 0.332 | 0.218 |
+| Lobular carcinoma | 0.005 | 0.072 |
+| Mucinous carcinoma | 0.107 | 0.109 |
+| Papillary carcinoma | 0.114 | 0.165 |
+| Phyllodes tumor | 0.063 | 0.205 |
+| Tubular adenoma | 0.257 | 0.245 |
+
+The weighted model improved test macro-F1 but reduced overall test accuracy. This indicates an observed trade-off between overall accuracy and balanced subtype recognition.
+
+The baseline remains the selected model because model selection was based on validation results.
+
+### Supporting Evidence
+
+- [Weighted test evaluation](../src/evaluation/evaluate_weighted_test.py)
+- [Weighted test results](../results/metrics/weighted_test_results.csv)
+- [Weighted test confusion matrix](../results/metrics/weighted_test_confusion_matrix.csv)
 
 ## 12. Experimental Limitations
 

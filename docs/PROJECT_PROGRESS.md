@@ -22,7 +22,7 @@ To develop a deep learning system for classifying breast cancer histopathologica
 | 3 | Baseline evaluation and error analysis | Completed |
 | 4 | Class-weighted model training | Completed |
 | 5 | Weighted model evaluation and comparison | Completed |
-| 6 | Final model selection and test evaluation | Pending |
+| 6 | Final model selection and test evaluation | Completed |
 | 7 | Application development and integration | Pending |
 | 8 | Final testing and documentation | Pending |
 
@@ -159,13 +159,6 @@ The findings are preliminary and limited to a single dataset fold, a single rand
 
 ## 5. Pending Work
 
-### Phase 6: Final Model Selection and Test Evaluation
-
-- Finalize model selection criteria.
-- Select the model based on validation performance.
-- Document the final evaluation results and limitations.
-- Account for the fact that baseline test results have already been examined.
-
 ### Phase 7: Application Development and Integration
 
 - Develop a user interface for image classification.
@@ -181,7 +174,22 @@ The findings are preliminary and limited to a single dataset fold, a single rand
 - Complete research documentation.
 - Prepare the final project report and presentation.
 
-## 6. Supporting Documentation
+## 6. Final Model Selection and Test Evaluation
+
+**Status:** Completed
+
+The baseline ResNet-18 was selected based on its superior validation accuracy and macro-F1 before weighted model test evaluation.
+
+| Test metric | Baseline | Weighted |
+|---|---:|---:|
+| Accuracy | 40.84% | 34.64% |
+| Macro-F1 | 0.227 | 0.245 |
+
+The weighted model improved test F1-score for five of eight subtypes but reduced overall accuracy.
+
+The baseline remains the selected model.
+
+## 7. Supporting Documentation
 
 - [Research Experiment Log](EXPERIMENT_LOG.md)
 - [Model Performance Comparison](MODEL_COMPARISON.md)
@@ -189,3 +197,4 @@ The findings are preliminary and limited to a single dataset fold, a single rand
 The repository's Git commit history, source code, experimental results and locally stored model checkpoints support the traceability of the completed work.
 
 This project is an experimental research prototype and is not validated for clinical diagnosis.
+
