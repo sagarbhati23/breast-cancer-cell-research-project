@@ -1,0 +1,18 @@
+Validation Error Analysis — ResNet-18 Baseline
+
+Validation accuracy: 39.15%
+Macro F1-score: 0.250
+
+Major misclassification patterns:
+- Lobular carcinoma predicted as fibroadenoma: 101 images.
+- Papillary carcinoma predicted as ductal carcinoma: 127 images.
+- Tubular adenoma predicted as ductal carcinoma: 105 images.
+- Phyllodes tumor predicted as fibroadenoma: 36 images.
+
+Proposed intervention:
+Test class-weighted cross-entropy loss to address the poor
+recall of difficult subtypes. Compare against the baseline
+using the same patient-disjoint split and validation metrics.
+
+These findings are preliminary and do not establish the cause
+of the errors or prove that the proposed intervention will help.
