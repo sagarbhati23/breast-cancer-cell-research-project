@@ -1,6 +1,7 @@
 
 import streamlit as st
 
+from app.overview import render_overview
 from app.classification import render_classification
 from app.performance import render_performance
 
@@ -16,6 +17,7 @@ st.sidebar.title("Navigation")
 page = st.sidebar.radio(
     "Select a section",
     [
+        "Research Overview",
         "Image Classification",
         "Model Performance",
     ],
@@ -33,7 +35,10 @@ st.caption(
     "ResNet-18 | BreakHis Dataset | Research Prototype"
 )
 
-if page == "Image Classification":
+if page == "Research Overview":
+    render_overview()
+
+elif page == "Image Classification":
     render_classification()
 
 elif page == "Model Performance":
